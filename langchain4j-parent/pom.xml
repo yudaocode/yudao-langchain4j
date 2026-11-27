@@ -77,7 +77,7 @@
         <testng-engine.version>1.0.5</testng-engine.version>
         <tinylog.version>2.7.0</tinylog.version>
         <wiremock.version>2.35.2</wiremock.version>
-        <hibernate.version>7.4.15.Final</hibernate.version>
+        <hibernate.version>7.4.16.Final</hibernate.version>
         <jsoup.version>1.23.2</jsoup.version>
         <onnxruntime.version>1.23.2</onnxruntime.version>
         <opennlp-tools.version>1.9.5</opennlp-tools.version>
@@ -1062,6 +1062,19 @@
         <testSourceDirectory>${project.build.directory}/generated-test-sources/java8</testSourceDirectory>
     </build>
     <profiles>
+        <profile>
+            <!-- Since failsafe 3.6, -DskipTests no longer skips integration tests. This makes it skip them again. -->
+            <id>skip-its-with-skip-tests</id>
+            <activation>
+                <property>
+                    <name>skipTests</name>
+                </property>
+            </activation>
+            <properties>
+                <skipITs>${skipTests}</skipITs>
+            </properties>
+        </profile>
+
         <profile>
             <id>sign</id>
             <activation>

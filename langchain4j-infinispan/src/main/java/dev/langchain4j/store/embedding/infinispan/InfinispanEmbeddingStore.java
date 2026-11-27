@@ -247,8 +247,8 @@ public class InfinispanEmbeddingStore implements EmbeddingStore<TextSegment> {
     private EmbeddingSearchResult<TextSegment> toSearchResult(List<Object[]> hits, double minScore) {
         List<EmbeddingMatch<TextSegment>> matches = hits.stream()
                 .map(obj -> {
-                    LangChainInfinispanItem item = (LangChainInfinispanItem) unwrapProjection(obj[0]);
-                    Number score = (Number) unwrapProjection(obj[1]);
+                    LangChainInfinispanItem item = (LangChainInfinispanItem) decodeQueryProjection(obj[0]);
+                    Number score = (Number) decodeQueryProjection(obj[1]);
                     if (score.doubleValue() < minScore) {
                         return null;
                     }
@@ -270,7 +270,8 @@ public class InfinispanEmbeddingStore implements EmbeddingStore<TextSegment> {
         return new EmbeddingSearchResult<>(matches);
     }
 
-    private Object unwrapProjection(Object projection) {
+    /** Decodes a projection returned by a Hot Rod query using this store's schema. */
+    public Object decodeQueryProjection(Object projection) {
         // Hot Rod 13 leaves an additional ProtoStream envelope around projected entities from recent servers.
         if (!(projection instanceof WrappedMessage)) {
             return projection;
@@ -283,7 +284,7 @@ public class InfinispanEmbeddingStore implements EmbeddingStore<TextSegment> {
         try {
             return ProtobufUtil.fromWrappedByteArray(marshaller.getSerializationContext(), (byte[]) value);
         } catch (java.io.IOException e) {
-            throw new java.io.UncheckedIOException("Unable to decode Infinispan vector query projection", e);
+            throw new java.io.UncheckedIOException("Unable to decode Infinispan query projection", e);
         }
     }
 
@@ -332,6 +333,10 @@ public class InfinispanEmbeddingStore implements EmbeddingStore<TextSegment> {
         return remoteCache;
     }
 
+    public InfinispanStoreConfiguration storeConfiguration() {
+        return storeConfiguration;
+    }
+
     public void clearCache() {
         remoteCache.clear();
     }
@@ -349,6 +354,7 @@ public class InfinispanEmbeddingStore implements EmbeddingStore<TextSegment> {
         private String metadataItemName;
         private boolean registerSchema = true;
         private boolean createCache = true;
+        private String textFieldAnnotation;
 
         /**
          * Infinispan cache name to be used, will be created on first access
@@ -439,6 +445,16 @@ public class InfinispanEmbeddingStore implements EmbeddingStore<TextSegment> {
         }
 
         /**
+         * Protobuf annotation for the text field. Defaults to {@code @Basic(projectable=true)}.
+         * Set to {@link InfinispanStoreConfiguration#TEXT_FIELD_ANNOTATION_FULLTEXT} to enable
+         * full-text search on the same cache used by an {@code InfinispanContentRetriever}.
+         */
+        public Builder textFieldAnnotation(String textFieldAnnotation) {
+            this.textFieldAnnotation = textFieldAnnotation;
+            return this;
+        }
+
+        /**
          * Infinispan Configuration Builder
          */
         public Builder infinispanConfigBuilder(ConfigurationBuilder builder) {
@@ -465,7 +481,8 @@ public class InfinispanEmbeddingStore implements EmbeddingStore<TextSegment> {
                             langchainItemName,
                             metadataItemName,
                             createCache,
-                            registerSchema));
+                            registerSchema,
+                            textFieldAnnotation));
         }
     }
 }
