@@ -13,17 +13,12 @@
     <name>LangChain4j :: Integration :: OpenSearch</name>
 
     <properties>
-        <opensearch-compat.version>2.1.0-jdk8-SNAPSHOT</opensearch-compat.version>
+        <opensearch-compat.version>2.1.1-jdk8-SNAPSHOT</opensearch-compat.version>
         <jsonpath.version>2.10.0</jsonpath.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>commons-logging</groupId>
-                <artifactId>commons-logging</artifactId>
-                <version>1.3.6</version>
-            </dependency>
             <dependency>
                 <groupId>commons-codec</groupId>
                 <artifactId>commons-codec</artifactId>

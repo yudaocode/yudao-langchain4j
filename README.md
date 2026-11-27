@@ -1,5 +1,16 @@
 # 芋道 LangChain4j 兼容版
 
+## Maven 最新发布（2026-11-28）
+
+导入 `cn.iocoder.langchain4j:langchain4j-bom` 时按宿主选择版本。
+
+| 分支 | 目标环境 | 版本 | 下载 |
+| --- | --- | --- | --- |
+| `main` | Boot 3.5.15／4.2.0 共用，JDK 17、25 | `1.25.0-preview-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-preview-20261128/langchain4j-bom-1.25.0-preview-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-preview-20261128/langchain4j-bom-1.25.0-preview-20261128.pom) |
+| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.25.0-jdk8-preview-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261128/langchain4j-bom-1.25.0-jdk8-preview-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261128/langchain4j-bom-1.25.0-jdk8-preview-20261128.pom) |
+
+本分支的构建提交和变更记录见 [Git tag](https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261128) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
+
 上游源码已对齐至 `c6f04be2c`。源码开发版为 1.25.0-jdk8-SNAPSHOT、1.25.0-beta35-jdk8-SNAPSHOT。Boot 2.7.18 已通过原生 JDK 8 独立消费测试。Azure 模块继续使用 Java 8 可用的 Azure SDK BOM 1.3.9 和 Netty 4.1。
 
 JDK 8 的 Infinispan 全文检索和向量删除已用 Hot Rod 13、Infinispan 16.3.1 容器复验。
@@ -21,7 +32,7 @@ GitHub：[yudaocode/yudao-langchain4j](https://github.com/yudaocode/yudao-langch
 
 ## JDK 8 / Boot 2 如何使用
 
-Boot 2 / JDK 8 已发布芋道兼容版。导入 [`cn.iocoder.langchain4j:langchain4j-bom:1.24.0-jdk8-20261119`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.24.0-jdk8-20261119)，stable 模块使用 `1.24.0-jdk8-20261119`，beta 模块使用 `1.24.0-beta34-jdk8-20261119`。BOM 管理两类坐标，Java 包名沿用 `dev.langchain4j`。
+Boot 2 / JDK 8 已发布芋道兼容版。导入 [`cn.iocoder.langchain4j:langchain4j-bom:1.25.0-jdk8-preview-20261128`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261128)，stable 模块使用 `1.25.0-jdk8-preview-20261128`，beta 模块使用 `1.25.0-beta35-jdk8-preview-20261128`。BOM 管理两类坐标，Java 包名沿用 `dev.langchain4j`。
 
 首批发布 75 个坐标，覆盖核心、Boot 2 starter、已纳入发行的适配器和 Easy RAG 依赖的量化 BGE 模型。其余预训练模型、暂缓的云模块和 Hibernate 仍可按源码说明构建。已发布范围以公开 BOM 为准。
 
@@ -39,7 +50,7 @@ Boot 2 / JDK 8 已发布芋道兼容版。导入 [`cn.iocoder.langchain4j:langch
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-bom</artifactId>
-            <version>1.24.0-jdk8-20261119</version>
+            <version>1.25.0-jdk8-preview-20261128</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
