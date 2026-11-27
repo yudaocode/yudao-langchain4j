@@ -1,10 +1,10 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>cn.iocoder.langchain4j</groupId>
         <artifactId>langchain4j-spring-boot2-parent</artifactId>
-        <version>1.25.0-jdk8-SNAPSHOT</version>
+        <version>1.25.0-jdk8-preview-20261128</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>langchain4j-spring-boot-starter</artifactId>
@@ -13,7 +13,7 @@
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j</artifactId>
-            <version>1.25.0-jdk8-SNAPSHOT</version>
+            <version>1.25.0-jdk8-preview-20261128</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -41,4 +41,32 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+    <description>Spring Boot starter for LangChain4j</description>
+    <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261128</url>
+    <licenses>
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <id>dliubarskyi</id>
+            <name>Dmytro Liubarskyi</name>
+            <email>info@langchain4j.dev</email>
+            <url>https://github.com/dliubarskyi</url>
+        </developer>
+        <developer>
+            <id>yudaocode</id>
+            <name>芋道源码</name>
+            <url>https://github.com/yudaocode</url>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-langchain4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langchain4j.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261128</url>
+        <tag>v1.25.0-jdk8-preview-20261128</tag>
+    </scm>
 </project>

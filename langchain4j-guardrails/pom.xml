@@ -1,70 +1,57 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <parent>
         <groupId>cn.iocoder.langchain4j</groupId>
         <artifactId>langchain4j-parent</artifactId>
-        <version>1.25.0-beta35-jdk8-SNAPSHOT</version>
+        <version>1.25.0-beta35-jdk8-preview-20261128</version>
         <relativePath>../langchain4j-parent/pom.xml</relativePath>
     </parent>
-
     <artifactId>langchain4j-guardrails</artifactId>
-    <version>1.25.0-beta35-jdk8-SNAPSHOT</version>
+    <version>1.25.0-beta35-jdk8-preview-20261128</version>
     <name>LangChain4j :: Guardrails</name>
     <description>Input and output out-of-the-box guardrails</description>
-
     <dependencies>
-
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j</artifactId>
-            <version>1.25.0-jdk8-SNAPSHOT</version>
+            <version>1.25.0-jdk8-preview-20261128</version>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-core</artifactId>
-            <version>1.25.0-jdk8-SNAPSHOT</version>
+            <version>1.25.0-jdk8-preview-20261128</version>
         </dependency>
-
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
         </dependency>
-
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
         </dependency>
-
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
         </dependency>
-
         <!-- test dependencies -->
-
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-mistral-ai</artifactId>
-            <version>1.25.0-jdk8-SNAPSHOT</version>
+            <version>1.25.0-jdk8-preview-20261128</version>
             <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-test</artifactId>
             <version>${langchain4j.beta.version}</version>
             <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
     <profiles>
         <!--
@@ -73,6 +60,32 @@
             Jackson 2 is still present - this checks that the DTOs are readable by both codecs,
             which is what the opt-in promises.
         -->
-        </profiles>
-
+    </profiles>
+    <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261128</url>
+    <licenses>
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <id>dliubarskyi</id>
+            <name>Dmytro Liubarskyi</name>
+            <email>info@langchain4j.dev</email>
+            <url>https://github.com/dliubarskyi</url>
+        </developer>
+        <developer>
+            <id>yudaocode</id>
+            <name>芋道源码</name>
+            <url>https://github.com/yudaocode</url>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-langchain4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langchain4j.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261128</url>
+        <tag>v1.25.0-jdk8-preview-20261128</tag>
+    </scm>
 </project>
