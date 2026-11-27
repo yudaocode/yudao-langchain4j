@@ -17,6 +17,7 @@ import dev.langchain4j.store.embedding.infinispan.InfinispanEmbeddingStore;
 import dev.langchain4j.store.embedding.infinispan.InfinispanStoreConfiguration;
 import java.time.Duration;
 import java.util.List;
+import org.infinispan.client.hotrod.configuration.ClientIntelligence;
 import org.infinispan.client.hotrod.configuration.ConfigurationBuilder;
 import org.infinispan.commons.util.Version;
 import org.infinispan.testcontainers.InfinispanContainer;
@@ -47,6 +48,8 @@ class InfinispanContentRetrieverIT {
     void setUp() {
         ConfigurationBuilder builder = new ConfigurationBuilder();
         builder.uri(infinispan.getConnectionURI());
+        // Testcontainers exposes a mapped endpoint, while the server advertises its private topology.
+        builder.clientIntelligence(ClientIntelligence.BASIC);
         builder.socketTimeout(5000);
         builder.maxRetries(10);
 

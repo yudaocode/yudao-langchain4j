@@ -7,6 +7,7 @@ import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.embedding.onnx.allminilml6v2q.AllMiniLmL6V2QuantizedEmbeddingModel;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.EmbeddingStoreWithRemovalIT;
+import org.infinispan.client.hotrod.configuration.ClientIntelligence;
 import org.infinispan.client.hotrod.configuration.ConfigurationBuilder;
 import org.infinispan.commons.util.Version;
 import org.infinispan.testcontainers.InfinispanContainer;
@@ -35,6 +36,8 @@ class InfinispanEmbeddingStoreRemovalIT extends EmbeddingStoreWithRemovalIT {
     void createEmbeddingStore() {
         ConfigurationBuilder builder = new ConfigurationBuilder();
         builder.uri(infinispan.getConnectionURI());
+        // Testcontainers exposes a mapped endpoint, while the server advertises its private topology.
+        builder.clientIntelligence(ClientIntelligence.BASIC);
         builder.socketTimeout(5000);
         builder.maxRetries(10);
         InfinispanEmbeddingStore embeddingStoreInf = InfinispanEmbeddingStore.builder()
