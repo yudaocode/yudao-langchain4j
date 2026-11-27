@@ -1,5 +1,12 @@
 # 芋道兼容版变更记录
 
+## 1.25.0-preview-20261128
+
+- 目标环境为 Spring Boot 3／4 和 JDK 17、25。
+- 更新 MCP transport customizer、Agentic 和 Infinispan 全文检索。JDK 8 继续使用 Hot Rod 13。
+- 上游提交 `c6f04be2c24b`，兼容分支提交 `98b52c681826`。
+- 同批模块版本为 `1.25.0-beta35-preview-20261128`。
+
 ## 1.25.0-preview-20261120 · 2026-11-20
 
 [Git tag](https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-preview-20261120) · [Maven Central BOM](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.25.0-preview-20261120)
