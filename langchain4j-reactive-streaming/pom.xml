@@ -1,13 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>cn.iocoder.langchain4j</groupId>
         <artifactId>langchain4j-parent</artifactId>
-        <version>1.25.0-beta35-SNAPSHOT</version>
+        <version>1.25.0-beta35-preview-20261202</version>
         <relativePath>../langchain4j-parent/pom.xml</relativePath>
     </parent>
-
     <artifactId>langchain4j-reactive-streaming</artifactId>
     <name>LangChain4j :: Reactive Streaming</name>
     <description>
@@ -15,46 +14,37 @@
         and the shared non-blocking contract test (TCK). Sits below the streaming providers and above core,
         http-client and mutiny-zero.
     </description>
-
     <dependencies>
-
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-core</artifactId>
-            <version>1.25.0-SNAPSHOT</version>
+            <version>1.25.0-preview-20261202</version>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-http-client</artifactId>
-            <version>1.25.0-SNAPSHOT</version>
+            <version>1.25.0-preview-20261202</version>
         </dependency>
-
         <dependency>
             <groupId>io.smallrye.reactive</groupId>
             <artifactId>mutiny-zero</artifactId>
         </dependency>
-
         <dependency>
             <groupId>org.reactivestreams</groupId>
             <artifactId>reactive-streams-tck</artifactId>
         </dependency>
-
         <!-- test: the shared non-blocking TCKs use BlockHound; AbstractChatModelNonBlockingIT also uses WireMock -->
         <dependency>
             <groupId>io.projectreactor.tools</groupId>
             <artifactId>blockhound</artifactId>
             <scope>test</scope>
         </dependency>
-
         <dependency>
             <groupId>org.wiremock</groupId>
             <artifactId>wiremock-standalone</artifactId>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
-
     <build>
         <plugins>
             <!-- Publish the test-jar so streaming providers can extend the shared TCK. -->
@@ -71,5 +61,26 @@
             </plugin>
         </plugins>
     </build>
-
+    <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-preview-20261202</url>
+    <licenses>
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <id>dliubarskyi</id>
+            <name>Dmytro Liubarskyi</name>
+            <email>info@langchain4j.dev</email>
+            <url>https://github.com/dliubarskyi</url>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-langchain4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langchain4j.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-preview-20261202</url>
+        <tag>v1.25.0-preview-20261202</tag>
+    </scm>
 </project>
