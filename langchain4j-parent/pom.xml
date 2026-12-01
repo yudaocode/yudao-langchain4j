@@ -77,7 +77,7 @@
         <testng-engine.version>1.0.5</testng-engine.version>
         <tinylog.version>2.7.0</tinylog.version>
         <wiremock.version>2.35.2</wiremock.version>
-        <hibernate.version>7.4.16.Final</hibernate.version>
+        <hibernate.version>7.4.17.Final</hibernate.version>
         <jsoup.version>1.23.2</jsoup.version>
         <onnxruntime.version>1.23.2</onnxruntime.version>
         <opennlp-tools.version>1.9.5</opennlp-tools.version>
@@ -858,6 +858,8 @@
                     <!-- The generated sources use Jabel-supported syntax; javac still emits Java 8 bytecode. -->
                     <source>17</source>
                     <release>17</release>
+                    <!-- still reports broken links, HTML and syntax; only missing comments are not reported -->
+                    <doclint>all,-missing</doclint>
                 </configuration>
                 <executions>
                     <execution>
