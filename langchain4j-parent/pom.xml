@@ -1,13 +1,12 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" child.project.url.inherit.append.path="false">
     <modelVersion>4.0.0</modelVersion>
     <groupId>cn.iocoder.langchain4j</groupId>
     <artifactId>langchain4j-parent</artifactId>
-    <version>1.25.0-beta35-jdk8-SNAPSHOT</version>
+    <version>1.25.0-beta35-jdk8-preview-20261202</version>
     <packaging>pom</packaging>
     <name>LangChain4j :: Parent POM</name>
     <description>${project.name}</description>
-    <url>https://github.com/yudaocode/yudao-langchain4j</url>
     <licenses>
         <license>
             <name>The Apache Software License, Version 2.0</name>
@@ -28,13 +27,8 @@
             <url>https://github.com/yudaocode</url>
         </developer>
     </developers>
-    <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false" child.scm.url.inherit.append.path="false">
-        <connection>scm:git:https://github.com/yudaocode/yudao-langchain4j.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langchain4j.git</developerConnection>
-        <url>https://github.com/yudaocode/yudao-langchain4j/tree/main-jdk8</url>
-    </scm>
     <properties>
-        <langchain4j.beta.version>1.25.0-beta35-jdk8-SNAPSHOT</langchain4j.beta.version>
+        <langchain4j.beta.version>1.25.0-beta35-jdk8-preview-20261202</langchain4j.beta.version>
         <java.version>8</java.version>
         <maven.compiler.release>8</maven.compiler.release>
         <kotlin.code.style>official</kotlin.code.style>
@@ -44,7 +38,7 @@
         <kotlin-compiler.version>2.1.21</kotlin-compiler.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.build.outputTimestamp>1793205960</project.build.outputTimestamp>
-        <argLine/>
+        <argLine />
         <compat.test.log.level>debug</compat.test.log.level>
         <!-- Dependency Versions -->
         <dokka.version>2.1.0-Beta</dokka.version>
@@ -133,7 +127,7 @@
             <dependency>
                 <groupId>cn.iocoder.langchain4j</groupId>
                 <artifactId>langchain4j-embeddings-all-minilm-l6-v2-q</artifactId>
-                <version>1.25.0-beta35-jdk8-SNAPSHOT</version>
+                <version>1.25.0-beta35-jdk8-preview-20261202</version>
             </dependency>
             <dependency>
                 <groupId>org.jetbrains.kotlin</groupId>
@@ -231,7 +225,7 @@
             <dependency>
                 <groupId>cn.iocoder.langchain4j</groupId>
                 <artifactId>langchain4j-mutiny-zero-compat</artifactId>
-                <version>1.25.0-jdk8-SNAPSHOT</version>
+                <version>1.25.0-jdk8-preview-20261202</version>
             </dependency>
             <dependency>
                 <groupId>org.mockito</groupId>
@@ -297,7 +291,7 @@
             <dependency>
                 <groupId>cn.iocoder.spring-ai</groupId>
                 <artifactId>spring-ai-jspecify-compat</artifactId>
-                <version>2.1.1-jdk8-SNAPSHOT</version>
+                <version>2.1.1-jdk8-preview-20261202</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.logging.log4j</groupId>
@@ -362,7 +356,7 @@
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-internal-test-retry</artifactId>
-            <version>1.25.0-beta35-jdk8-SNAPSHOT</version>
+            <version>1.25.0-beta35-jdk8-preview-20261202</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -881,12 +875,12 @@
                         </goals>
                         <configuration>
                             <rules>
-                                <banDuplicatePomDependencyVersions/>
-                                <dependencyConvergence/>
+                                <banDuplicatePomDependencyVersions />
+                                <dependencyConvergence />
                                 <requireMavenVersion>
                                     <version>3.8</version>
                                 </requireMavenVersion>
-                                <requireUpperBoundDeps/>
+                                <requireUpperBoundDeps />
                             </rules>
                         </configuration>
                     </execution>
@@ -992,7 +986,7 @@
                                 <argument>--source</argument>
                                 <argument>17</argument>
                                 <argument>-cp</argument>
-                                <classpath/>
+                                <classpath />
                                 <argument>${maven.multiModuleProjectDirectory}/compatibility/java8/Java8SourceGenerator.java</argument>
                                 <argument>${project.basedir}/src/main/java</argument>
                                 <argument>${project.build.directory}/generated-sources/java8</argument>
@@ -1011,7 +1005,7 @@
                                 <argument>--source</argument>
                                 <argument>17</argument>
                                 <argument>-cp</argument>
-                                <classpath/>
+                                <classpath />
                                 <argument>${maven.multiModuleProjectDirectory}/compatibility/java8/Java8SourceGenerator.java</argument>
                                 <argument>${project.basedir}/src/test/java</argument>
                                 <argument>${project.build.directory}/generated-test-sources/java8</argument>
@@ -1032,7 +1026,7 @@
                                 <argument>--source</argument>
                                 <argument>17</argument>
                                 <argument>-cp</argument>
-                                <classpath/>
+                                <classpath />
                                 <argument>${maven.multiModuleProjectDirectory}/compatibility/java8/Java8RecordMetadata.java</argument>
                                 <argument>${project.build.outputDirectory}</argument>
                             </arguments>
@@ -1050,7 +1044,7 @@
                                 <argument>--source</argument>
                                 <argument>17</argument>
                                 <argument>-cp</argument>
-                                <classpath/>
+                                <classpath />
                                 <argument>${maven.multiModuleProjectDirectory}/compatibility/java8/Java8RecordMetadata.java</argument>
                                 <argument>${project.build.testOutputDirectory}</argument>
                             </arguments>
@@ -1076,7 +1070,6 @@
                 <skipITs>${skipTests}</skipITs>
             </properties>
         </profile>
-
         <profile>
             <id>sign</id>
             <activation>
@@ -1205,4 +1198,11 @@
             </build>
         </profile>
     </profiles>
+    <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261202</url>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-langchain4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langchain4j.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261202</url>
+        <tag>v1.25.0-jdk8-preview-20261202</tag>
+    </scm>
 </project>

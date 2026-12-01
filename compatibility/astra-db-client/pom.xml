@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>cn.iocoder.langchain4j</groupId>
         <artifactId>langchain4j-parent</artifactId>
-        <version>1.25.0-beta35-jdk8-SNAPSHOT</version>
+        <version>1.25.0-beta35-jdk8-preview-20261202</version>
         <relativePath>../../langchain4j-parent/pom.xml</relativePath>
     </parent>
     <artifactId>langchain4j-astra-db-client-compat</artifactId>
@@ -13,7 +13,7 @@
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-core</artifactId>
-            <version>1.25.0-jdk8-SNAPSHOT</version>
+            <version>1.25.0-jdk8-preview-20261202</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -24,7 +24,7 @@
         <dependency>
             <groupId>cn.iocoder.spring-ai</groupId>
             <artifactId>spring-ai-jdk-http-compat</artifactId>
-            <version>2.1.1-jdk8-SNAPSHOT</version>
+            <version>2.1.1-jdk8-preview-20261202</version>
         </dependency>
         <dependency>
             <groupId>com.datastax.astra</groupId>
@@ -133,11 +133,11 @@
                             <classpathScope>compile</classpathScope>
                             <arguments>
                                 <argument>-classpath</argument>
-                                <classpath/>
+                                <classpath />
                                 <argument>lombok.launch.Main</argument>
                                 <argument>delombok</argument>
                                 <argument>--classpath</argument>
-                                <classpath/>
+                                <classpath />
                                 <argument>--target</argument>
                                 <argument>${project.build.directory}/javadoc-sources</argument>
                                 <argument>${project.build.directory}/generated-sources/java8</argument>
@@ -148,4 +148,32 @@
             </plugin>
         </plugins>
     </build>
+    <description>Astra DB SDK 1.2.4 and Stargate SDK 2.3.4 for Java 8</description>
+    <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261202</url>
+    <licenses>
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <id>dliubarskyi</id>
+            <name>Dmytro Liubarskyi</name>
+            <email>info@langchain4j.dev</email>
+            <url>https://github.com/dliubarskyi</url>
+        </developer>
+        <developer>
+            <id>yudaocode</id>
+            <name>芋道源码</name>
+            <url>https://github.com/yudaocode</url>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-langchain4j.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-langchain4j.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261202</url>
+        <tag>v1.25.0-jdk8-preview-20261202</tag>
+    </scm>
 </project>
