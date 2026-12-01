@@ -1,21 +1,21 @@
 # 芋道 LangChain4j 兼容版
 
-## Maven 最新发布（2026-11-28）
+## Maven 最新发布（2026-12-02）
 
-导入 `cn.iocoder.langchain4j:langchain4j-bom` 时按宿主选择版本。
+按宿主环境选择 `cn.iocoder.langchain4j:langchain4j-bom` 版本。
 
-| 分支 | 目标环境 | 版本 | 下载 |
+| 分支 | 目标环境 | 版本 | Maven 仓库 |
 | --- | --- | --- | --- |
-| `main` | Boot 3.5.15／4.2.0 共用，JDK 17、25 | `1.25.0-preview-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-preview-20261128/langchain4j-bom-1.25.0-preview-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-preview-20261128/langchain4j-bom-1.25.0-preview-20261128.pom) |
-| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.25.0-jdk8-preview-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261128/langchain4j-bom-1.25.0-jdk8-preview-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261128/langchain4j-bom-1.25.0-jdk8-preview-20261128.pom) |
+| `main` | Boot 3.5.15／4.2.0 共用，JDK 17、25 | `1.25.0-preview-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-preview-20261202/langchain4j-bom-1.25.0-preview-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-preview-20261202/langchain4j-bom-1.25.0-preview-20261202.pom) |
+| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.25.0-jdk8-preview-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261202/langchain4j-bom-1.25.0-jdk8-preview-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261202/langchain4j-bom-1.25.0-jdk8-preview-20261202.pom) |
 
-Boot 3 使用 `langchain4j-spring-boot-starter`。Boot 4 使用 `langchain4j-spring-boot4-starter`。两个 starter 都由现代 BOM 管理。
+Boot 3 使用 `langchain4j-spring-boot-starter`。Boot 4 使用 `langchain4j-spring-boot4-starter`。
 
-本分支的构建提交和变更记录见 [Git tag](https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-preview-20261128) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
+本分支的发版提交和变更见 [Git tag](https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-preview-20261202) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
 
 现代源码的核心、BOM 和 starter 统一使用 `cn.iocoder.langchain4j`。将官方提供的模型 starter 与芋道核心搭配时，排除它传入的官方 LangChain4j 核心，保持类路径中只有一份。
 
-现代路线已发布 [BOM `1.25.0-preview-20261128`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.25.0-preview-20261128)，涵盖核心、Boot 3 和 4 starter、OpenAI、MCP、Skills 和 Infinispan 等共 14 个坐标。stable 与 beta 模块按 BOM 管理。发版记录见[芋道变更日志](CHANGELOG-YUDAO.md)。
+现代路线已发布 [BOM `1.25.0-preview-20261202`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.25.0-preview-20261202)，涵盖核心、Boot 3 和 4 starter、OpenAI、MCP、Skills 和 Infinispan 等共 14 个坐标。stable 与 beta 模块按 BOM 管理。发版记录见[芋道变更日志](CHANGELOG-YUDAO.md)。
 
 上游源码已对齐至 `c6f04be2c`。源码开发版为 1.25.0-SNAPSHOT、1.25.0-beta35-SNAPSHOT。现代 starter 已复验 Boot 3.5.15 与 4.2.0。 Infinispan 16.3.1 的向量查询与聊天记忆已使用 Hot Rod 原生异步接口，并通过 JDK 17、25 真库回归。
 
@@ -36,7 +36,7 @@ Boot 3.5.15、Boot 4.1.2 的芋道启动器支持用普通 `@Bean` 工厂方法�
 
 ## JDK 8 / Boot 2 如何使用
 
-Boot 2 / JDK 8 已发布芋道兼容版。导入 [`cn.iocoder.langchain4j:langchain4j-bom:1.25.0-jdk8-preview-20261128`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261128)，stable 模块使用 `1.25.0-jdk8-preview-20261128`，beta 模块使用 `1.25.0-beta35-jdk8-preview-20261128`。BOM 管理两类坐标，Java 包名沿用 `dev.langchain4j`。
+Boot 2 / JDK 8 已发布芋道兼容版。导入 [`cn.iocoder.langchain4j:langchain4j-bom:1.25.0-jdk8-preview-20261202`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261202)，stable 模块使用 `1.25.0-jdk8-preview-20261202`，beta 模块使用 `1.25.0-beta35-jdk8-preview-20261202`。BOM 管理两类坐标，Java 包名沿用 `dev.langchain4j`。
 
 首批发布 75 个坐标，覆盖核心、Boot 2 starter、已纳入发行的适配器和 Easy RAG 依赖的量化 BGE 模型。其余预训练模型、暂缓的云模块和 Hibernate 仍可按源码说明构建。已发布范围以公开 BOM 为准。
 
@@ -54,7 +54,7 @@ Boot 2 / JDK 8 已发布芋道兼容版。导入 [`cn.iocoder.langchain4j:langch
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-bom</artifactId>
-            <version>1.25.0-jdk8-preview-20261128</version>
+            <version>1.25.0-jdk8-preview-20261202</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
