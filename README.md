@@ -1,5 +1,7 @@
 # 芋道 LangChain4j 兼容版
 
+JDK 8 兼容线全量回归（2026-12-18）覆盖 119 个模块，分批安装通过。两处 SQL 依赖改用支持 Java 8 的 JSqlParser 4.9，适配括号表达式和多语句检查，修复 Kotlin 虚拟线程测试的版本判断。JDK 8 实跑通过 13,598 项、跳过 88 项。OpenAI、Gemini、Anthropic 的测试夹具依赖 Java 17，另在 JDK 17 通过 1,323 项、跳过 30 项。JDK 8 另跑了模型提供方运行时和 Easy RAG 测试。
+
 ## Maven 最新发布（2026-12-02）
 
 按宿主环境选择 `cn.iocoder.langchain4j:langchain4j-bom` 版本。

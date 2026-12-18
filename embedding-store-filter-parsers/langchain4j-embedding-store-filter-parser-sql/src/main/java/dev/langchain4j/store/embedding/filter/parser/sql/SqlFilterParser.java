@@ -313,6 +313,11 @@ public class SqlFilterParser implements FilterParser {
         for (int i = 0; i < sql.length(); i++) {
             char c = sql.charAt(i);
             boolean skipping = !afterQuotedTextWithUnknownEnd;
+            // JSqlParser 4.9 rejects a second statement before returning its first AST.
+            if (skipping && previousCharacter == ';' && !Character.isWhitespace(c)
+                    && !isCommentAt(sql, i, lastBlockCommentEnd)) {
+                throw illegalArgument("The SQL filter must contain a single statement");
+            }
             if (c == '(') {
                 maxDepth = Math.max(maxDepth, ++depth);
             } else if (c == ')') {
@@ -488,7 +493,8 @@ public class SqlFilterParser implements FilterParser {
     }
 
     private static boolean isParenthesis(@Nullable Expression expression) {
-        return expression instanceof ParenthesedExpressionList<?> list && list.size() == 1;
+        return expression instanceof Parenthesis
+                || expression instanceof ParenthesedExpressionList<?> list && list.size() == 1;
     }
 
     private static List<Expression> inPostOrder(@Nullable Expression whereClause) {
@@ -504,6 +510,8 @@ public class SqlFilterParser implements FilterParser {
                 toVisit.add(binaryExpression.getRightExpression());
             } else if (expression instanceof NotExpression notExpression) {
                 toVisit.add(notExpression.getExpression());
+            } else if (expression instanceof Parenthesis parenthesis) {
+                toVisit.add(parenthesis.getExpression());
             } else if (isParenthesis(expression)) {
                 toVisit.add(((ParenthesedExpressionList<?>) expression).get(0));
             }
