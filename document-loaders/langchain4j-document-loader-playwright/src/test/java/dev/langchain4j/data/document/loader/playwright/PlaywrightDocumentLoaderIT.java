@@ -20,6 +20,10 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 @EnabledIfSystemProperty(named = "compat.browser.tests", matches = "true")
 class PlaywrightDocumentLoaderIT {
 
+    // the Playwright server in the container must have the same version as the Playwright client on the classpath
+    static final String PLAYWRIGHT_VERSION = Playwright.class.getPackage().getImplementationVersion();
+    static final int PLAYWRIGHT_SERVER_PORT = 3000;
+
     static PlaywrightDocumentLoader loader;
     static Playwright playwright;
     static Browser browser;

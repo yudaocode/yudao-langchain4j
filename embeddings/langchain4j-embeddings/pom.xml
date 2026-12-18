@@ -4,20 +4,20 @@
     <parent>
         <groupId>cn.iocoder.langchain4j</groupId>
         <artifactId>langchain4j-parent</artifactId>
-        <version>1.25.0-beta35-jdk8-SNAPSHOT</version>
+        <version>1.26.0-beta36-jdk8-SNAPSHOT</version>
         <relativePath>../../langchain4j-parent/pom.xml</relativePath>
     </parent>
     <artifactId>langchain4j-embeddings</artifactId>
     <name>LangChain4j :: Embeddings</name>
     <description>Common functionality for other langchain4j-embeddings-xxx modules</description>
     <properties>
-        <ai.djl.version>0.40.0</ai.djl.version>
+        <ai.djl.version>0.41.0</ai.djl.version>
     </properties>
     <dependencies>
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-core</artifactId>
-            <version>1.25.0-jdk8-SNAPSHOT</version>
+            <version>1.26.0-jdk8-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>com.microsoft.onnxruntime</groupId>

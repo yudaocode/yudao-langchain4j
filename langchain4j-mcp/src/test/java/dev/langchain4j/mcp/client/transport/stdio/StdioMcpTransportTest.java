@@ -9,12 +9,16 @@ import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 
 import dev.langchain4j.mcp.client.transport.McpOperationHandler;
+import dev.langchain4j.mcp.protocol.McpPingRequest;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -93,19 +97,56 @@ class StdioMcpTransportTest {
 
     private static StdioMcpTransport.Builder workingDirectoryProcessBuilder(ExecutorService executorService)
             throws URISyntaxException {
+        return javaProcessBuilder(executorService, WorkingDirectoryProcess.class);
+    }
+
+    private static StdioMcpTransport.Builder javaProcessBuilder(ExecutorService executorService, Class<?> mainClass)
+            throws URISyntaxException {
         String javaExecutable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
         Path javaPath = Path.of(System.getProperty("java.home"), "bin", javaExecutable);
-        Path testClasses = Path.of(WorkingDirectoryProcess.class
+        Path testClasses = Path.of(mainClass
                 .getProtectionDomain()
                 .getCodeSource()
                 .getLocation()
                 .toURI());
         return new StdioMcpTransport.Builder()
                 .command(List.of(
-                        javaPath.toString(), "-cp", testClasses.toString(), WorkingDirectoryProcess.class.getName()))
+                        javaPath.toString(), "-cp", testClasses.toString(), mainClass.getName()))
                 .executorService(executorService);
     }
 
+
+    public static class ExitingProcess {
+        public static void main(String[] args) {}
+    }
+
+    @Test
+    void send_request_should_fail_fast_when_subprocess_has_already_exited() throws Exception {
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        try (StdioMcpTransport transport =
+                javaProcessBuilder(executorService, ExitingProcess.class).build()) {
+            // the transport cancels all pending operations once it has handled the exit of the process
+            CompletableFuture<String> exitHandled = new CompletableFuture<>();
+            Map<Long, CompletableFuture<String>> pendingOperations = new ConcurrentHashMap<>(Map.of(0L, exitHandled));
+            McpOperationHandler messageHandler = McpOperationHandler.builder()
+                    .transport(transport)
+                    .pendingOperations(pendingOperations)
+                    .build();
+
+            transport.start(messageHandler);
+            Process process = transport.getProcess();
+            assertThat(process.waitFor(5, TimeUnit.SECONDS)).isTrue();
+            assertThat(exitHandled).failsWithin(5, TimeUnit.SECONDS);
+
+            CompletableFuture<String> future = transport.sendRequest(new McpPingRequest(1L));
+
+            assertThatThrownBy(() -> future.get(5, TimeUnit.SECONDS))
+                    .isInstanceOf(ExecutionException.class)
+                    .hasCauseInstanceOf(IOException.class);
+        } finally {
+            executorService.shutdownNow();
+        }
+    }
 
     /**
      * When {@link StdioMcpTransport#start} is called again (as happens during reconnection triggered

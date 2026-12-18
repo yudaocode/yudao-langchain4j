@@ -13,8 +13,10 @@ import dev.langchain4j.agentic.planner.AgentArgument;
 import dev.langchain4j.agentic.planner.AgentInstance;
 import dev.langchain4j.agentic.scope.AgenticScope;
 import dev.langchain4j.agentic.scope.DefaultAgenticScope;
+import dev.langchain4j.invocation.LangChain4jManaged;
 import dev.langchain4j.service.ParameterNameResolver;
 import java.lang.reflect.Method;
+import java.util.Map;
 import java.lang.reflect.Parameter;
 import java.util.List;
 import java.util.Optional;
@@ -29,13 +31,19 @@ public interface AgentInvoker extends AgentInstance, InternalAgent {
      * Invokes the agent, reports the invocation to its listeners with the response of the model it called, and
      * registers the messages it exchanged in the context of the scope. Everything happens on the calling thread,
      * which for an asynchronous agent is the thread of its executor.
+     *
+     * @param compensated whether the tools the agent executes during this invocation take part in the cross-agent
+     *                    compensation, which the invocation of the workflow invoking the agent decided (see
+     *                    {@link CrossAgentCompensation}). The agent cannot tell it: it can be a subagent of several
+     *                    workflows, and it only knows the last one that got it.
      */
-    default Object invoke(DefaultAgenticScope agenticScope, Object agent, AgentInvocationArguments args)
+    default Object invoke(
+            DefaultAgenticScope agenticScope, Object agent, AgentInvocationArguments args, boolean compensated)
             throws AgentInvocationException {
         AgentListener listener = listener();
         beforeAgentInvocation(listener, agenticScope, this, args.namedArgs());
         AgentModelResponse modelResponse = new AgentModelResponse();
-        Object result = AgentInvocationSupport.invoke(this, agenticScope, listener, agent, args, modelResponse);
+        Object result = AgentInvocationSupport.invoke(this, agenticScope, listener, agent, args, modelResponse, compensated);
         afterAgentInvocation(
                 listener,
                 new AgentResponse(
@@ -48,6 +56,24 @@ public interface AgentInvoker extends AgentInstance, InternalAgent {
                         modelResponse.decisionResponse()));
         agenticScope.registerContext(this, agent, modelResponse.lastUserMessage(), result);
         return result;
+    }
+
+    /**
+     * The {@link LangChain4jManaged} parameters of this invocation: the scope and the model response holder.
+     * An invoker that runs a copy of another agent, like {@link MapperAgentInvoker}, overrides this to also
+     * register itself as the {@link CurrentAgentInvocation}.
+     */
+    default Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> managedParameters(
+            DefaultAgenticScope agenticScope, AgentModelResponse modelResponse, boolean compensated) {
+        return compensated
+                ? Map.of(
+                        AgenticScope.class,
+                        agenticScope,
+                        AgentModelResponse.class,
+                        modelResponse,
+                        CrossAgentCompensation.class,
+                        CrossAgentCompensation.ENABLED)
+                : Map.of(AgenticScope.class, agenticScope, AgentModelResponse.class, modelResponse);
     }
 
     static AgentInvoker fromSpec(AgentSpecsProvider spec, Method agenticMethod, String name) {

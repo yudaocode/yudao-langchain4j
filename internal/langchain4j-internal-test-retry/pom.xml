@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>cn.iocoder.langchain4j</groupId>
     <artifactId>langchain4j-internal-test-retry</artifactId>
-    <version>1.25.0-beta35-jdk8-SNAPSHOT</version>
+    <version>1.26.0-beta36-jdk8-SNAPSHOT</version>
     <name>LangChain4j :: Test Retry</name>
     <description>Internal LangChain4j JUnit extension for retrying flaky tests</description>
     <url>https://github.com/langchain4j/langchain4j/tree/main</url>
@@ -24,7 +24,7 @@
         <java.version>8</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.build.outputTimestamp>1793205959</project.build.outputTimestamp>
+        <project.build.outputTimestamp>1796911021</project.build.outputTimestamp>
         <compat.test.jvm>${java.home}/bin/java</compat.test.jvm>
     </properties>
     <dependencies>
@@ -47,6 +47,17 @@
         </dependency>
     </dependencies>
     <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <!-- the version for the CI compliance job, which calls this plugin by groupId:artifactId only;
+                         without it, Maven looks the version up on Maven Central, and fails when Central is unreachable -->
+                    <groupId>org.honton.chas</groupId>
+                    <artifactId>license-maven-plugin</artifactId>
+                    <version>0.0.6</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

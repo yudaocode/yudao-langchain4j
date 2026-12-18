@@ -11,6 +11,7 @@ import static dev.langchain4j.store.embedding.vespa.VespaClient.createInstance;
 
 import dev.langchain4j.data.embedding.Embedding;
 import dev.langchain4j.data.segment.TextSegment;
+import dev.langchain4j.exception.UnsupportedFeatureException;
 import dev.langchain4j.internal.Json;
 import dev.langchain4j.internal.ProviderJson;
 import dev.langchain4j.internal.ProviderJsonSpec;
@@ -182,9 +183,15 @@ public class VespaEmbeddingStore implements EmbeddingStore<TextSegment> {
     /**
      * {@inheritDoc}
      * The score inside {@link EmbeddingMatch} is Vespa relevance according to provided rank profile.
+     * Filtering by metadata is not supported: passing a filter in the request throws {@link UnsupportedFeatureException}.
      */
     @Override
     public EmbeddingSearchResult<TextSegment> search(EmbeddingSearchRequest request) {
+        if (request.filter() != null) {
+            throw new UnsupportedFeatureException(
+                    "VespaEmbeddingStore does not support EmbeddingSearchRequest.filter(). "
+                            + "Use an embedding store that supports filtering by metadata.");
+        }
         try {
             String yql = String.format(
                     Locale.ROOT,

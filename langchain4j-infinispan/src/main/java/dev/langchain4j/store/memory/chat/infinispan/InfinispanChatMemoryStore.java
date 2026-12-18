@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.infinispan.client.hotrod.RemoteCache;
 import org.infinispan.client.hotrod.RemoteCacheManager;
 import org.infinispan.client.hotrod.configuration.ConfigurationBuilder;
@@ -25,7 +26,7 @@ import org.infinispan.commons.configuration.XMLStringConfiguration;
  * following the same approach as the other ChatMemoryStore implementations (Coherence, Cassandra, Oracle).
  * The cache uses {@code application/x-protostream} encoding since strings are a native ProtoStream type.
  */
-public class InfinispanChatMemoryStore implements ChatMemoryStore {
+public class InfinispanChatMemoryStore implements ChatMemoryStore, AutoCloseable {
 
     public static final String DEFAULT_CACHE_NAME = "chat-memory";
 
@@ -37,6 +38,8 @@ public class InfinispanChatMemoryStore implements ChatMemoryStore {
             + "</distributed-cache>";
 
     private final RemoteCache<String, String> remoteCache;
+    private final RemoteCacheManager ownedRemoteCacheManager;
+    private final AtomicBoolean closed = new AtomicBoolean();
 
     /**
      * Creates an InfinispanChatMemoryStore from a pre-configured RemoteCacheManager.
@@ -51,6 +54,7 @@ public class InfinispanChatMemoryStore implements ChatMemoryStore {
             RemoteCacheManager remoteCacheManager, String cacheName, boolean createCache, String cacheConfig) {
         ensureNotNull(remoteCacheManager, "remoteCacheManager");
         ensureNotBlank(cacheName, "cacheName");
+        this.ownedRemoteCacheManager = null;
 
         this.remoteCache = initializeCache(remoteCacheManager, cacheName, createCache, cacheConfig);
     }
@@ -76,6 +80,7 @@ public class InfinispanChatMemoryStore implements ChatMemoryStore {
             remoteCacheManager.stop();
             throw e;
         }
+        this.ownedRemoteCacheManager = remoteCacheManager;
     }
 
     private static RemoteCache<String, String> initializeCache(
@@ -162,6 +167,18 @@ public class InfinispanChatMemoryStore implements ChatMemoryStore {
             ensureNotNull(memoryId, "memoryId");
             return remoteCache.removeAsync(memoryId.toString()).thenApply(ignored -> null);
         });
+    }
+
+    /**
+     * Closes the {@link RemoteCacheManager} that this store created from a {@link ConfigurationBuilder},
+     * releasing its connections and threads. Repeated calls have no effect.
+     * A {@link RemoteCacheManager} passed to the constructor is never closed: its owner closes it.
+     */
+    @Override
+    public void close() {
+        if (ownedRemoteCacheManager != null && closed.compareAndSet(false, true)) {
+            ownedRemoteCacheManager.close();
+        }
     }
 
     private static List<ChatMessage> toMessages(String json) {

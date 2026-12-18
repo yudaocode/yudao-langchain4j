@@ -39,7 +39,7 @@ class AgenticJava8InvocationTest {
         Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> previous =
                 Collections.singletonMap(AgenticScope.class, caller);
         Worker worker = new Worker();
-        AgentInvoker invoker = mock(AgentInvoker.class);
+        AgentInvoker invoker = mock(AgentInvoker.class, org.mockito.Mockito.CALLS_REAL_METHODS);
         AgentListener listener = mock(AgentListener.class);
         AgentInvocationArguments args =
                 new AgentInvocationArguments(Collections.singletonMap("value", "answer"), new Object[] {"answer"});
@@ -47,7 +47,7 @@ class AgenticJava8InvocationTest {
         when(invoker.method()).thenReturn(Worker.class.getMethod("echo", String.class));
         assertEquals(
                 "answer",
-                AgentInvocationSupport.invoke(invoker, invoked, listener, worker, args, new AgentModelResponse()));
+                AgentInvocationSupport.invoke(invoker, invoked, listener, worker, args, new AgentModelResponse(), false));
         assertSame(invoked, worker.seenScope);
         assertSame(previous, LangChain4jManaged.current());
 
@@ -55,7 +55,7 @@ class AgenticJava8InvocationTest {
         AgentInvocationException failure = assertThrows(
                 AgentInvocationException.class,
                 () -> AgentInvocationSupport.invoke(
-                        invoker, invoked, listener, worker, args, new AgentModelResponse()));
+                        invoker, invoked, listener, worker, args, new AgentModelResponse(), false));
         assertSame(worker.failure, failure.getCause().getCause());
         assertSame(previous, LangChain4jManaged.current());
 
@@ -66,7 +66,7 @@ class AgenticJava8InvocationTest {
                 assertThrows(
                         AgenticSystemSuspendedException.class,
                         () -> AgentInvocationSupport.invoke(
-                                invoker, invoked, listener, worker, args, new AgentModelResponse())));
+                                invoker, invoked, listener, worker, args, new AgentModelResponse(), false)));
         assertSame(previous, LangChain4jManaged.current());
     }
 

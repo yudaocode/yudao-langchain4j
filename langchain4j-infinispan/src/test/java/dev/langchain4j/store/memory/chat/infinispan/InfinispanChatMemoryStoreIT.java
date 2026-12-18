@@ -1,6 +1,7 @@
 package dev.langchain4j.store.memory.chat.infinispan;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
@@ -20,7 +21,9 @@ import org.infinispan.client.hotrod.RemoteCacheManager;
 import org.infinispan.client.hotrod.configuration.ConfigurationBuilder;
 import org.infinispan.client.hotrod.exceptions.RemoteCacheManagerNotStartedException;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class InfinispanChatMemoryStoreIT {
@@ -28,26 +31,30 @@ class InfinispanChatMemoryStoreIT {
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
 
     static InfinispanServer infinispan = new InfinispanServer();
-    static RemoteCacheManager manager;
-    static InfinispanChatMemoryStore chatMemoryStore;
+    private InfinispanChatMemoryStore chatMemoryStore;
 
     @BeforeAll
     static void beforeAll() {
         infinispan.start();
-        ConfigurationBuilder builder = new ConfigurationBuilder();
-        infinispan.configure(builder);
-        manager = new RemoteCacheManager(builder.build());
-        chatMemoryStore = InfinispanChatMemoryStore.builder()
-                .remoteCacheManager(manager)
-                .build();
     }
 
     @AfterAll
     static void afterAll() {
-        if (manager != null) {
-            manager.stop();
-        }
         infinispan.stop();
+    }
+
+    @BeforeEach
+    void setUp() {
+        ConfigurationBuilder builder = new ConfigurationBuilder();
+        infinispan.configure(builder);
+        chatMemoryStore = InfinispanChatMemoryStore.builder()
+                .infinispanConfigBuilder(builder)
+                .build();
+    }
+
+    @AfterEach
+    void tearDown() {
+        chatMemoryStore.close();
     }
 
     @Test
@@ -346,5 +353,34 @@ class InfinispanChatMemoryStoreIT {
                 .withThrowableThat()
                 .havingCause()
                 .isExactlyInstanceOf(RemoteCacheManagerNotStartedException.class);
+    }
+
+    @Test
+    void should_close_the_remote_cache_manager_it_created() {
+        assertThat(chatMemoryStore.getMessages("closed")).isEmpty();
+
+        chatMemoryStore.close();
+
+        assertThatThrownBy(() -> chatMemoryStore.getMessages("closed"))
+                .isExactlyInstanceOf(RemoteCacheManagerNotStartedException.class);
+
+        assertThatCode(chatMemoryStore::close).doesNotThrowAnyException(); // closing again has no effect
+    }
+
+    @Test
+    void should_not_close_a_remote_cache_manager_passed_to_it() {
+        ConfigurationBuilder builder = new ConfigurationBuilder();
+        infinispan.configure(builder);
+
+        try (RemoteCacheManager remoteCacheManager = new RemoteCacheManager(builder.build())) {
+            InfinispanChatMemoryStore store = InfinispanChatMemoryStore.builder()
+                    .remoteCacheManager(remoteCacheManager)
+                    .cacheName("close-not-owned")
+                    .build();
+
+            store.close();
+
+            assertThat(remoteCacheManager.isStarted()).isTrue();
+        }
     }
 }

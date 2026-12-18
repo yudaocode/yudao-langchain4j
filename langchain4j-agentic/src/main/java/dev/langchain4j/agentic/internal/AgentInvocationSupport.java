@@ -4,7 +4,6 @@ import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.agentEr
 
 import dev.langchain4j.agentic.agent.AgentInvocationException;
 import dev.langchain4j.agentic.observability.AgentListener;
-import dev.langchain4j.agentic.scope.AgenticScope;
 import dev.langchain4j.agentic.scope.AgenticSystemSuspendedException;
 import dev.langchain4j.agentic.scope.DefaultAgenticScope;
 import dev.langchain4j.invocation.LangChain4jManaged;
@@ -25,10 +24,10 @@ final class AgentInvocationSupport {
             AgentListener listener,
             Object agent,
             AgentInvocationArguments args,
-            AgentModelResponse modelResponse) {
+            AgentModelResponse modelResponse,
+            boolean compensated) {
         Map<Class<? extends LangChain4jManaged>, LangChain4jManaged> callerParameters = LangChain4jManaged.current();
-        LangChain4jManaged.setCurrent(
-                Map.of(AgenticScope.class, agenticScope, AgentModelResponse.class, modelResponse));
+        LangChain4jManaged.setCurrent(invoker.managedParameters(agenticScope, modelResponse, compensated));
         try {
             return invoker.method().invoke(agent, args.positionalArgs());
         } catch (Exception e) {
