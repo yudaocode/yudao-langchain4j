@@ -2,6 +2,8 @@
 
 ## 未发布 · 2026-12-18
 
+- JDK 8 本地模型补验（2026-12-18）已解压核对全部 10 个嵌入模型 JAR，ONNX 权重 SHA-256 与各模块 POM 一致，隔离 Maven 仓库中的安装包也逐一匹配。Easy RAG 本地测试通过。
+
 - JDK 8 兼容线全量回归（2026-12-18）覆盖 119 个模块，分批安装通过。两处 SQL 依赖改用支持 Java 8 的 JSqlParser 4.9，适配括号表达式和多语句检查，修复 Kotlin 虚拟线程测试的版本判断。JDK 8 实跑通过 13,598 项、跳过 88 项。OpenAI、Gemini、Anthropic 的测试夹具依赖 Java 17，另在 JDK 17 通过 1,323 项、跳过 30 项。JDK 8 另跑了模型提供方运行时和 Easy RAG 测试。
 
 - 同步上游 `fe0df5955`。1.26.0 / beta36 开发版已验证工具调用、MCP 传输和 Agentic 工作流。JDK 8 分支适配了工具取消、子进程退出和 Agentic 补偿逻辑。Infinispan 保留 Hot Rod 13 的缓存创建重试，关闭时只回收由存储自行创建的连接管理器。Docker Infinispan 16.3.1 的 25 项集成测试通过。
