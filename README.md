@@ -1,5 +1,7 @@
 # 芋道 LangChain4j 兼容版
 
+开发版 starter 和独立验证工程已切换到 1.26.0 / beta36。Boot 2.7.18（JDK 8）、3.5.15 和 4.2.0（JDK 17、25）独立消费测试通过。Jackson 2 与 3 双向互读使用 Boot 2.7.18、3.5.15、4.1.2，覆盖工具参数、多模态消息与结构化输出。
+
 ## Maven 最新发布（2026-12-02）
 
 按宿主环境选择 `cn.iocoder.langchain4j:langchain4j-bom` 版本。
