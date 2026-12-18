@@ -4,18 +4,18 @@ JDK 8 本地模型补验（2026-12-18）已解压核对全部 10 个嵌入模型
 
 JDK 8 兼容线全量回归（2026-12-18）覆盖 119 个模块，分批安装通过。两处 SQL 依赖改用支持 Java 8 的 JSqlParser 4.9，适配括号表达式和多语句检查，修复 Kotlin 虚拟线程测试的版本判断。默认构建在 JDK 8 实跑通过 13,597 项、跳过 88 项。OpenAI、Gemini、Anthropic 的测试夹具依赖 Java 17，另在 JDK 17 通过 1,323 项、跳过 30 项。JDK 8 另跑了模型提供方运行时和 Easy RAG 测试。另跑 Boot 2 Starter 23 项和独立消费测试 1 项，全部通过。
 
-## Maven 最新发布（2026-12-02）
+## Maven 最新发布（2026-12-18）
 
 按宿主环境选择 `cn.iocoder.langchain4j:langchain4j-bom` 版本。
 
 | 分支 | 目标环境 | 版本 | Maven 仓库 |
 | --- | --- | --- | --- |
-| `main` | Boot 3.5.15／4.2.0 共用，JDK 17、25 | `1.25.0-preview-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-preview-20261202/langchain4j-bom-1.25.0-preview-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-preview-20261202/langchain4j-bom-1.25.0-preview-20261202.pom) |
-| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.25.0-jdk8-preview-20261202` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261202/langchain4j-bom-1.25.0-jdk8-preview-20261202.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261202/langchain4j-bom-1.25.0-jdk8-preview-20261202.pom) |
+| `main` | Boot 3.5.15／4.2.0 共用，JDK 17、25 | `1.26.0-preview-20261218` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-preview-20261218/langchain4j-bom-1.26.0-preview-20261218.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-preview-20261218/langchain4j-bom-1.26.0-preview-20261218.pom) |
+| `main-jdk8` | Boot 2.7.18／JDK 8 | `1.26.0-jdk8-preview-20261218` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-jdk8-preview-20261218/langchain4j-bom-1.26.0-jdk8-preview-20261218.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-jdk8-preview-20261218/langchain4j-bom-1.26.0-jdk8-preview-20261218.pom) |
 
 Boot 3 使用 `langchain4j-spring-boot-starter`。Boot 4 使用 `langchain4j-spring-boot4-starter`。
 
-本分支的发版提交和变更见 [Git tag](https://github.com/yudaocode/yudao-langchain4j/tree/v1.25.0-jdk8-preview-20261202) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
+本分支的发版提交和变更见 [Git tag](https://github.com/yudaocode/yudao-langchain4j/tree/v1.26.0-jdk8-preview-20261218) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
 
 1.26.0 / beta36 开发版已验证工具调用、MCP 传输和 Agentic 工作流。JDK 8 分支适配了工具取消、子进程退出和 Agentic 补偿逻辑。Infinispan 保留 Hot Rod 13 的缓存创建重试，关闭时只回收由存储自行创建的连接管理器。Docker Infinispan 16.3.1 的 25 项集成测试通过。
 
@@ -40,7 +40,7 @@ GitHub：[yudaocode/yudao-langchain4j](https://github.com/yudaocode/yudao-langch
 
 ## JDK 8 / Boot 2 如何使用
 
-Boot 2 / JDK 8 已发布芋道兼容版。导入 [`cn.iocoder.langchain4j:langchain4j-bom:1.25.0-jdk8-preview-20261202`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.25.0-jdk8-preview-20261202)，stable 模块使用 `1.25.0-jdk8-preview-20261202`，beta 模块使用 `1.25.0-beta35-jdk8-preview-20261202`。BOM 管理两类坐标，Java 包名沿用 `dev.langchain4j`。
+Boot 2 / JDK 8 已发布芋道兼容版。导入 [`cn.iocoder.langchain4j:langchain4j-bom:1.26.0-jdk8-preview-20261218`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.26.0-jdk8-preview-20261218)，stable 模块使用 `1.26.0-jdk8-preview-20261218`，beta 模块使用 `1.26.0-beta36-jdk8-preview-20261218`。BOM 管理两类坐标，Java 包名沿用 `dev.langchain4j`。
 
 首批发布 75 个坐标，覆盖核心、Boot 2 starter、已纳入发行的适配器和 Easy RAG 依赖的量化 BGE 模型。其余预训练模型、暂缓的云模块和 Hibernate 仍可按源码说明构建。已发布范围以公开 BOM 为准。
 
@@ -58,7 +58,7 @@ Boot 2 / JDK 8 已发布芋道兼容版。导入 [`cn.iocoder.langchain4j:langch
         <dependency>
             <groupId>cn.iocoder.langchain4j</groupId>
             <artifactId>langchain4j-bom</artifactId>
-            <version>1.25.0-jdk8-preview-20261202</version>
+            <version>1.26.0-jdk8-preview-20261218</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>

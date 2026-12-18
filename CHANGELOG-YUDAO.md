@@ -1,7 +1,11 @@
 # 芋道兼容版变更日志
 
-## 未发布 · 2026-12-18
+## 1.26.0-jdk8-preview-20261218
 
+- 目标环境为 Spring Boot 2.7.18 和 JDK 8。
+- 上游提交 `fe0df59554b1`，兼容分支提交 `0bdabde68cb2`。
+- 同批模块版本为 `1.26.0-beta36-jdk8-preview-20261218`。
+- Maven 制品已从 Central 和阿里云逐一回读，主 JAR 与 POM 的 SHA-256 校验一致。
 - JDK 8 本地模型补验（2026-12-18）已解压核对全部 10 个嵌入模型 JAR，ONNX 权重 SHA-256 与各模块 POM 一致，隔离 Maven 仓库中的安装包也逐一匹配。Easy RAG 本地测试通过。
 
 - JDK 8 兼容线全量回归（2026-12-18）覆盖 119 个模块，分批安装通过。两处 SQL 依赖改用支持 Java 8 的 JSqlParser 4.9，适配括号表达式和多语句检查，修复 Kotlin 虚拟线程测试的版本判断。默认构建在 JDK 8 实跑通过 13,597 项、跳过 88 项。OpenAI、Gemini、Anthropic 的测试夹具依赖 Java 17，另在 JDK 17 通过 1,323 项、跳过 30 项。JDK 8 另跑了模型提供方运行时和 Easy RAG 测试。另跑 Boot 2 Starter 23 项和独立消费测试 1 项，全部通过。
