@@ -35,7 +35,7 @@ boot2() {
 }
 
 boot2 write-boot2 write boot2 "$@"
-for version in 3.5.15 4.1.2; do
+for version in 3.5.15 4.1.2 4.2.0; do
     for jdk in 17 25; do
         jdk_home="$JDK17_HOME"
         if [[ "$jdk" == 25 ]]; then
