@@ -6,6 +6,22 @@ JDK 17 全量回归（2026-12-18）覆盖默认 127 个模块，分批安装通�
 
 开发版 starter 和独立验证工程已切换到 1.26.0 / beta36。Boot 2.7.18（JDK 8）、3.5.15 和 4.2.0（JDK 17、25）独立消费测试通过。Jackson 2 与 3 双向互读使用 Boot 2.7.18、3.5.15、4.1.2，覆盖工具参数、多模态消息与结构化输出。
 
+## 现代分支的常规发布范围
+
+[release-modules.txt](release-modules.txt) 是 `main` 的发布清单。构建发布 BOM 时按清单选取模块，同时核对父 POM 和运行时依赖，避免只发布核心库而遗漏扩展。JDK 8 分支使用独立清单。
+
+自 `1.26.0-preview-20261219` 起，JDK 17 和 25 共用的 BOM 覆盖以下五个扩展。导入 `cn.iocoder.langchain4j:langchain4j-bom` 后，按需添加同组的依赖，省略模块版本。
+
+| 用途 | artifactId |
+| --- | --- |
+| Anthropic | `langchain4j-anthropic` |
+| Google Gemini | `langchain4j-google-ai-gemini` |
+| Ollama | `langchain4j-ollama` |
+| Qdrant | `langchain4j-qdrant` |
+| Milvus | `langchain4j-milvus` |
+
+三个模型模块使用与 BOM 相同的版本。两个向量库由 BOM 选择同日的 beta36 版本，无需 `-jdk8` 依赖。Spring Boot 3 和 4 仍须分别选择对应的 starter。
+
 ## Maven 最新发布（2026-12-18）
 
 按宿主环境选择 `cn.iocoder.langchain4j:langchain4j-bom` 版本。
