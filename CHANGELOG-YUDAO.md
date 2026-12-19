@@ -1,5 +1,14 @@
 # 芋道兼容版变更记录
 
+## 1.26.0-preview-20261219
+
+- 目标环境为 Spring Boot 3／4 和 JDK 17、25。
+- 现代版保留原有 14 个坐标，新增 Anthropic、Google AI Gemini、Ollama、Qdrant、Milvus，纳入常规发布清单与 BOM。
+- 上游提交 `fe0df59554b1`，兼容分支提交 `30442ac78657`。
+- 同批模块版本为 `1.26.0-beta36-preview-20261219`。
+- JDK 17、25 各运行 1,109 项扩展测试，1,101 项通过、8 项 TCK 跳过，无失败。
+- Central 与阿里云 public 的 19 个 POM、16 个主 JAR 均与签名清单匹配。两仓均使用独立缓存验证 JDK 17、25 消费，三个模型通过本地 HTTP 模拟请求，两个向量库验证构建器和客户端类加载。
+
 ## 1.26.0-preview-20261218
 
 - 目标环境为 Spring Boot 3／4 和 JDK 17、25。

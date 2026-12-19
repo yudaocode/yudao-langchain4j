@@ -22,22 +22,22 @@ JDK 17 全量回归（2026-12-18）覆盖默认 127 个模块，分批安装通�
 
 三个模型模块使用与 BOM 相同的版本。两个向量库由 BOM 选择同日的 beta36 版本，无需 `-jdk8` 依赖。Spring Boot 3 和 4 仍须分别选择对应的 starter。
 
-## Maven 最新发布（2026-12-18）
+## Maven 最新发布（2026-12-19）
 
 按宿主环境选择 `cn.iocoder.langchain4j:langchain4j-bom` 版本。
 
 | 分支 | 目标环境 | 版本 | Maven 仓库 |
 | --- | --- | --- | --- |
-| `main` | Boot 3.5.15／4.2.0 共用，JDK 17、25 | `1.26.0-preview-20261218` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-preview-20261218/langchain4j-bom-1.26.0-preview-20261218.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-preview-20261218/langchain4j-bom-1.26.0-preview-20261218.pom) |
+| `main` | Boot 3.5.15／4.2.0 共用，JDK 17、25 | `1.26.0-preview-20261219` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-preview-20261219/langchain4j-bom-1.26.0-preview-20261219.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-preview-20261219/langchain4j-bom-1.26.0-preview-20261219.pom) |
 | `main-jdk8` | Boot 2.7.18／JDK 8 | `1.26.0-jdk8-preview-20261218` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-jdk8-preview-20261218/langchain4j-bom-1.26.0-jdk8-preview-20261218.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/langchain4j/langchain4j-bom/1.26.0-jdk8-preview-20261218/langchain4j-bom-1.26.0-jdk8-preview-20261218.pom) |
 
 Boot 3 使用 `langchain4j-spring-boot-starter`。Boot 4 使用 `langchain4j-spring-boot4-starter`。
 
-本分支的发版提交和变更见 [Git tag](https://github.com/yudaocode/yudao-langchain4j/tree/v1.26.0-preview-20261218) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
+本分支的发版提交和变更见 [Git tag](https://github.com/yudaocode/yudao-langchain4j/tree/v1.26.0-preview-20261219) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
 
 现代源码的核心、BOM 和 starter 统一使用 `cn.iocoder.langchain4j`。将官方提供的模型 starter 与芋道核心搭配时，排除它传入的官方 LangChain4j 核心，保持类路径中只有一份。
 
-现代路线已发布 [BOM `1.26.0-preview-20261218`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.26.0-preview-20261218)，涵盖核心、Boot 3 和 4 starter、OpenAI、MCP、Skills 和 Infinispan 等共 14 个坐标。stable 与 beta 模块按 BOM 管理。发版记录见[芋道变更日志](CHANGELOG-YUDAO.md)。
+现代路线已发布 [BOM `1.26.0-preview-20261219`](https://central.sonatype.com/artifact/cn.iocoder.langchain4j/langchain4j-bom/1.26.0-preview-20261219)，涵盖核心、Boot 3 和 4 starter、OpenAI、MCP、Skills、Infinispan 以及本次新增的五个扩展，共 19 个坐标。stable 与 beta 模块按 BOM 管理。发版记录见[芋道变更日志](CHANGELOG-YUDAO.md)。
 
 1.26.0 / beta36 开发版已验证工具调用、MCP 传输和 Agentic 工作流。
 
